@@ -129,13 +129,13 @@
 </head>
 <body class="antialiased selection:bg-[#cce9ff]">
 
-    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-notion-border px-4 py-3 text-sm">
+    <nav id="site-nav" class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-transparent px-4 py-3 text-sm transition-shadow">
         <div class="max-w-4xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-2 text-notion-text font-medium truncate">
+            <a href="#top" class="flex items-center gap-2 text-notion-text font-medium truncate hover:opacity-70 transition">
                 <i class="fas fa-cube text-gray-400"></i>
                 <span class="text-gray-400">/</span>
                 <span>Portfolio</span>
-            </div>
+            </a>
             <div class="flex gap-4 text-notion-gray_text" id="nav-links">
                 <a href="#projects" data-nav class="hover:text-black transition">Projects</a>
                 <a href="#experience" data-nav class="hover:text-black transition">Experience</a>
@@ -144,47 +144,52 @@
         </div>
     </nav>
 
-                        <div
-                      class="h-48 md:h-64 w-full"
-                      style="background-color: #003e3a;">
-                        </div>
+    <div id="top" class="h-48 md:h-64 w-full relative overflow-hidden" style="background: radial-gradient(120% 160% at 15% 0%, #0a5d55 0%, #003e3a 55%, #002c29 100%);">
+        <div class="absolute inset-0 opacity-[0.07]" style="background-image: radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 22px 22px;"></div>
+    </div>
 
     <main class="max-w-4xl mx-auto px-6 pb-24 relative">
-        
+
         <div class="relative -mt-16 mb-8">
-            <img src="https://lh3.googleusercontent.com/a/ACg8ocIfs7HKKDQbErYShrnxcTdDFOvbiUn1oX2gyXeU5yRnqEKxOsR1Yg=s288-c-no" alt="Profile" class="w-32 h-32 rounded-full border-4 border-white shadow-sm object-cover bg-white">
-            
+            <img src="https://lh3.googleusercontent.com/a/ACg8ocIfs7HKKDQbErYShrnxcTdDFOvbiUn1oX2gyXeU5yRnqEKxOsR1Yg=s288-c-no" alt="Profile" class="w-32 h-32 rounded-full border-4 border-white shadow-md object-cover bg-white">
+
             <div class="mt-6">
                 <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Md. Ismail Hossain</h1>
                 <div class="flex flex-wrap gap-x-6 gap-y-2 text-notion-gray_text mb-4 text-sm md:text-base">
                     <span class="flex items-center gap-2"><i class="fas fa-graduation-cap"></i> Technology Professional | Master's in IT</span>
                     <span class="flex items-center gap-2"><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</span>
                 </div>
-                
+
                 <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-600 mb-6 border-l-2 border-notion-border pl-4">
                     <a href="mailto:ismailhossain013@gmail.com" class="hover:underline hover:text-blue-600"><i class="fas fa-envelope mr-1"></i> ismailhossain013@gmail.com</a>
                     <span><i class="fas fa-phone-alt mr-1"></i> +88-01866304933</span>
                 </div>
 
-                <div class="flex flex-wrap gap-2 text-sm">
-                    <a href="https://drive.google.com/file/d/1pOiLd7gFZAf1DXLoCGrbIxLBwm9iWyn_/view" target="_blank" class="px-3 py-1 bg-white border border-notion-border rounded hover:bg-notion-gray transition flex items-center gap-2">
-                        <i class="fas fa-file-pdf text-red-500"></i> Download Resume
+                <div class="flex flex-wrap items-center gap-3 text-sm">
+                    <a href="https://drive.google.com/file/d/1pOiLd7gFZAf1DXLoCGrbIxLBwm9iWyn_/view" target="_blank" class="px-4 py-2 bg-notion-text text-white rounded-md hover:bg-black transition flex items-center gap-2 font-medium shadow-sm">
+                        <i class="fas fa-file-pdf"></i> Download Resume
                     </a>
-                    <a href="https://www.linkedin.com/in/md-ismail-hossain-2938541b1/" target="_blank" class="px-3 py-1 bg-white border border-notion-border rounded hover:bg-notion-gray transition flex items-center gap-2">
-                        <i class="fab fa-linkedin text-blue-600"></i> LinkedIn
+                    <a href="mailto:ismailhossain013@gmail.com" class="px-4 py-2 border border-notion-border rounded-md hover:bg-notion-gray transition flex items-center gap-2 font-medium">
+                        <i class="fas fa-paper-plane"></i> Get In Touch
                     </a>
-                    <a href="https://github.com/smile-plzz" target="_blank" class="px-3 py-1 bg-white border border-notion-border rounded hover:bg-notion-gray transition flex items-center gap-2">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://www.facebook.com/optimisticyetpessimist/" target="_blank" class="px-3 py-1 bg-white border border-notion-border rounded hover:bg-notion-gray transition flex items-center gap-2">
-                        <i class="fab fa-facebook text-blue-700"></i> Facebook
-                    </a>
-                    <a href="https://x.com/smile_plzzz_" target="_blank" class="px-3 py-1 bg-white border border-notion-border rounded hover:bg-notion-gray transition flex items-center gap-2">
-                        <i class="fab fa-x-twitter"></i> X
-                    </a>
-                    <a href="https://www.youtube.com/@ismailhossain1019" target="_blank" class="px-3 py-1 bg-white border border-notion-border rounded hover:bg-notion-gray transition flex items-center gap-2">
-                        <i class="fab fa-youtube text-red-600"></i> YouTube
-                    </a>
+                    <div class="w-px h-6 bg-notion-border mx-1"></div>
+                    <div class="flex items-center gap-1">
+                        <a href="https://www.linkedin.com/in/md-ismail-hossain-2938541b1/" target="_blank" title="LinkedIn" class="w-9 h-9 flex items-center justify-center rounded-full border border-notion-border hover:bg-notion-gray transition">
+                            <i class="fab fa-linkedin text-blue-600"></i>
+                        </a>
+                        <a href="https://github.com/smile-plzz" target="_blank" title="GitHub" class="w-9 h-9 flex items-center justify-center rounded-full border border-notion-border hover:bg-notion-gray transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.facebook.com/optimisticyetpessimist/" target="_blank" title="Facebook" class="w-9 h-9 flex items-center justify-center rounded-full border border-notion-border hover:bg-notion-gray transition">
+                            <i class="fab fa-facebook text-blue-700"></i>
+                        </a>
+                        <a href="https://x.com/smile_plzzz_" target="_blank" title="X" class="w-9 h-9 flex items-center justify-center rounded-full border border-notion-border hover:bg-notion-gray transition">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@ismailhossain1019" target="_blank" title="YouTube" class="w-9 h-9 flex items-center justify-center rounded-full border border-notion-border hover:bg-notion-gray transition">
+                            <i class="fab fa-youtube text-red-600"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -986,10 +991,13 @@
             });
             window.addEventListener('load', () => setTimeout(scrollToHash, 150));
 
-            // --- Back to top button ---
+            // --- Back to top button + nav elevation on scroll ---
             const backToTop = document.getElementById('back-to-top');
+            const siteNav = document.getElementById('site-nav');
             window.addEventListener('scroll', () => {
                 backToTop.classList.toggle('visible', window.scrollY > 600);
+                siteNav.classList.toggle('shadow-sm', window.scrollY > 8);
+                siteNav.classList.toggle('border-notion-border', window.scrollY > 8);
             });
             backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
