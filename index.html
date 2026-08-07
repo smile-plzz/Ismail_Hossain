@@ -106,6 +106,25 @@
             margin-right: 4px;
             margin-bottom: 4px;
         }
+
+        /* Keep anchor targets clear of the sticky nav when jumped to */
+        section[id] { scroll-margin-top: 4.5rem; }
+
+        /* Back to top button */
+        #back-to-top {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        #back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* Scrollspy active nav link */
+        #nav-links a.active { color: #37352f; font-weight: 600; }
     </style>
 </head>
 <body class="antialiased selection:bg-[#cce9ff]">
@@ -117,10 +136,10 @@
                 <span class="text-gray-400">/</span>
                 <span>Portfolio</span>
             </div>
-            <div class="flex gap-4 text-notion-gray_text">
-                <a href="#projects" class="hover:text-black transition">Projects</a>
-                <a href="#experience" class="hover:text-black transition">Experience</a>
-                <a href="#contact-area" class="hover:text-black transition">Contact</a>
+            <div class="flex gap-4 text-notion-gray_text" id="nav-links">
+                <a href="#projects" data-nav class="hover:text-black transition">Projects</a>
+                <a href="#experience" data-nav class="hover:text-black transition">Experience</a>
+                <a href="#contact-area" data-nav class="hover:text-black transition">Contact</a>
             </div>
         </div>
     </nav>
@@ -337,7 +356,7 @@
         </section>
 
         <section class="mb-10" id="projects">
-    <details>
+    <details open>
         <summary class="font-semibold text-lg">
             Live Project Showcase
             <span class="text-xs bg-gray-100 border border-gray-200 px-1.5 rounded ml-2">
@@ -752,104 +771,9 @@
 
         <section class="mb-10">
             <h2 class="text-xl font-semibold mb-4 border-b border-notion-border pb-2">Certifications</h2>
-            <div class="space-y-3">
 
-                    <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-                    <div>
-                        <div class="text-sm font-semibold">Forge Fundamentals</div>
-                        <div class="text-xs text-gray-500">Atlassian | Jul 2026</div>
-                    </div>
-                    <a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/f676d5c5106645af8ec910fc8ed1be48" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-                </div>
-                
-                <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-                    <div>
-                        <div class="text-sm font-semibold">Rovo Fundamentals</div>
-                        <div class="text-xs text-gray-500">Atlassian | Jul 2026</div>
-                    </div>
-                    <a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/1f0a29dea754465fb931be81f7a5c51d" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-                </div>
-                
-                <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-                    <div>
-                        <div class="text-sm font-semibold">Loom Fundamentals</div>
-                        <div class="text-xs text-gray-500">Atlassian | Jul 2026</div>
-                    </div>
-                    <a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/1cbb96fe03ea47b69c950e345272b1b8" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-                </div>
-                
-                <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-                    <div>
-                        <div class="text-sm font-semibold">Jira Service Management with AI Fundamentals</div>
-                        <div class="text-xs text-gray-500">Atlassian | Jul 2026</div>
-                    </div>
-                    <a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/8e84c172069c41938d4fcb1cf8ec5caa" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-                </div>
-                <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-            <div>
-                <div class="text-sm font-semibold">Introduction to Subagents</div>
-                <div class="text-xs text-gray-500">Anthropic | Jun 2026</div>
-            </div>
-            <a href="https://verify.skilljar.com/c/7mdk4gnpk8hj" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-        </div>
-
-        <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-            <div>
-                <div class="text-sm font-semibold">AI Fluency Framework & Foundations</div>
-                <div class="text-xs text-gray-500">Anthropic | Jun 2026</div>
-            </div>
-            <a href="https://verify.skilljar.com/c/8ivbfhxr7njm" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-        </div>
-
-        <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-            <div>
-                <div class="text-sm font-semibold">AI Capabilities and Limitations</div>
-                <div class="text-xs text-gray-500">Anthropic | Jun 2026</div>
-            </div>
-            <a href="https://verify.skilljar.com/c/6e5gbnd844oc" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-        </div>
-
-        <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-            <div>
-                <div class="text-sm font-semibold">AI Fluency for Small Businesses</div>
-                <div class="text-xs text-gray-500">Anthropic | Jun 2026</div>
-            </div>
-            <a href="https://verify.skilljar.com/c/egkrnecyvojf" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-        </div>
-
-        <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-            <div>
-                <div class="text-sm font-semibold">Introduction to Claude Cowork</div>
-                <div class="text-xs text-gray-500">Anthropic | May 2026</div>
-            </div>
-            <a href="https://verify.skilljar.com/c/nsezy3bvuenr" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-        </div>
-
-        <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-            <div>
-                <div class="text-sm font-semibold">Introduction to Agent Skills</div>
-                <div class="text-xs text-gray-500">Anthropic | May 2026</div>
-            </div>
-            <a href="https://verify.skilljar.com/c/9gjmc774re8r" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-        </div>
-
-        <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-            <div>
-                <div class="text-sm font-semibold">Claude Code 101</div>
-                <div class="text-xs text-gray-500">Anthropic | May 2026</div>
-            </div>
-            <a href="https://verify.skilljar.com/c/8rkgztgs4gq7" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-        </div>
-
-        <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
-            <div>
-                <div class="text-sm font-semibold">Claude 101</div>
-                <div class="text-xs text-gray-500">Anthropic | May 2026</div>
-            </div>
-            <a href="https://verify.skilljar.com/c/wditqew8b5ss" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
-        </div>
-
-                
+            <div class="text-xs font-medium uppercase tracking-wide text-notion-gray_text mb-2">Professional & Technical</div>
+            <div class="space-y-3 mb-6">
                 <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
                     <div>
                         <div class="text-sm font-semibold">Introduction to Cybersecurity</div>
@@ -872,6 +796,103 @@
                     <span class="text-xs text-gray-400">Certified</span>
                 </div>
             </div>
+
+            <div class="text-xs font-medium uppercase tracking-wide text-notion-gray_text mb-2">Atlassian</div>
+            <div class="space-y-3 mb-6">
+                <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                    <div>
+                        <div class="text-sm font-semibold">Forge Fundamentals</div>
+                        <div class="text-xs text-gray-500">Atlassian | Jul 2026</div>
+                    </div>
+                    <a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/f676d5c5106645af8ec910fc8ed1be48" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                </div>
+                <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                    <div>
+                        <div class="text-sm font-semibold">Rovo Fundamentals</div>
+                        <div class="text-xs text-gray-500">Atlassian | Jul 2026</div>
+                    </div>
+                    <a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/1f0a29dea754465fb931be81f7a5c51d" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                </div>
+                <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                    <div>
+                        <div class="text-sm font-semibold">Loom Fundamentals</div>
+                        <div class="text-xs text-gray-500">Atlassian | Jul 2026</div>
+                    </div>
+                    <a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/1cbb96fe03ea47b69c950e345272b1b8" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                </div>
+                <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                    <div>
+                        <div class="text-sm font-semibold">Jira Service Management with AI Fundamentals</div>
+                        <div class="text-xs text-gray-500">Atlassian | Jul 2026</div>
+                    </div>
+                    <a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/8e84c172069c41938d4fcb1cf8ec5caa" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                </div>
+            </div>
+
+            <details>
+                <summary class="font-semibold text-sm">
+                    Anthropic
+                    <span class="text-xs bg-gray-100 border border-gray-200 px-1.5 rounded ml-2">8 Items</span>
+                </summary>
+                <div class="space-y-3 mt-3">
+                    <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                        <div>
+                            <div class="text-sm font-semibold">Introduction to Subagents</div>
+                            <div class="text-xs text-gray-500">Anthropic | Jun 2026</div>
+                        </div>
+                        <a href="https://verify.skilljar.com/c/7mdk4gnpk8hj" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                    </div>
+                    <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                        <div>
+                            <div class="text-sm font-semibold">AI Fluency Framework & Foundations</div>
+                            <div class="text-xs text-gray-500">Anthropic | Jun 2026</div>
+                        </div>
+                        <a href="https://verify.skilljar.com/c/8ivbfhxr7njm" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                    </div>
+                    <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                        <div>
+                            <div class="text-sm font-semibold">AI Capabilities and Limitations</div>
+                            <div class="text-xs text-gray-500">Anthropic | Jun 2026</div>
+                        </div>
+                        <a href="https://verify.skilljar.com/c/6e5gbnd844oc" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                    </div>
+                    <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                        <div>
+                            <div class="text-sm font-semibold">AI Fluency for Small Businesses</div>
+                            <div class="text-xs text-gray-500">Anthropic | Jun 2026</div>
+                        </div>
+                        <a href="https://verify.skilljar.com/c/egkrnecyvojf" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                    </div>
+                    <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                        <div>
+                            <div class="text-sm font-semibold">Introduction to Claude Cowork</div>
+                            <div class="text-xs text-gray-500">Anthropic | May 2026</div>
+                        </div>
+                        <a href="https://verify.skilljar.com/c/nsezy3bvuenr" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                    </div>
+                    <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                        <div>
+                            <div class="text-sm font-semibold">Introduction to Agent Skills</div>
+                            <div class="text-xs text-gray-500">Anthropic | May 2026</div>
+                        </div>
+                        <a href="https://verify.skilljar.com/c/9gjmc774re8r" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                    </div>
+                    <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                        <div>
+                            <div class="text-sm font-semibold">Claude Code 101</div>
+                            <div class="text-xs text-gray-500">Anthropic | May 2026</div>
+                        </div>
+                        <a href="https://verify.skilljar.com/c/8rkgztgs4gq7" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                    </div>
+                    <div class="flex items-center justify-between p-3 border border-notion-border rounded hover:bg-gray-50 transition">
+                        <div>
+                            <div class="text-sm font-semibold">Claude 101</div>
+                            <div class="text-xs text-gray-500">Anthropic | May 2026</div>
+                        </div>
+                        <a href="https://verify.skilljar.com/c/wditqew8b5ss" target="_blank" class="text-xs bg-white border px-2 py-1 rounded">View</a>
+                    </div>
+                </div>
+            </details>
         </section>
 
         <section class="mb-10">
@@ -921,12 +942,12 @@
 
         <footer class="text-center text-xs text-gray-400 pb-8 border-t border-notion-border pt-8">
             <p>© 2025 Md. Ismail Hossain. All rights reserved.</p>
-            <div class="flex items-center gap-2 text-xs text-gray-400">
+            <div class="flex items-center justify-center gap-2 text-xs text-gray-400 mt-2">
     <i class="fas fa-eye"></i>
     <span>Visitors:</span>
-    <img src="https://visitor-badge.laobi.icu/badge?page_id=ismailhossain.portfolio" 
-         alt="Visitor Count" 
-         class="h-4">
+    <img src="https://visitor-badge.laobi.icu/badge?page_id=ismailhossain.portfolio"
+         alt="Visitor Count"
+         class="h-4 opacity-70">
 </div>
         </footer>
 
@@ -942,9 +963,55 @@
         </div>
     </div>
 
+    <button id="back-to-top" aria-label="Back to top"
+        class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-notion-text text-white shadow-lg flex items-center justify-center hover:opacity-90">
+        <i class="fas fa-arrow-up text-sm"></i>
+    </button>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            
+
+            // --- Re-correct anchor scroll after late layout shifts (Tailwind CDN, fonts, images) ---
+            function scrollToHash() {
+                if (!location.hash) return;
+                const target = document.querySelector(location.hash);
+                if (!target) return;
+                // Open any ancestor <details> so the target is actually visible
+                let el = target.closest('details') || target.querySelector('details');
+                if (el && !el.open) el.open = true;
+                target.scrollIntoView({ block: 'start' });
+            }
+            document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+                link.addEventListener('click', () => setTimeout(scrollToHash, 0));
+            });
+            window.addEventListener('load', () => setTimeout(scrollToHash, 150));
+
+            // --- Back to top button ---
+            const backToTop = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                backToTop.classList.toggle('visible', window.scrollY > 600);
+            });
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // --- Scrollspy: highlight the nav link for the section in view ---
+            const navLinks = document.querySelectorAll('#nav-links a[data-nav]');
+            const navTargets = Array.from(navLinks)
+                .map(link => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+            if (navTargets.length) {
+                const spy = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        const link = document.querySelector(`#nav-links a[href="#${entry.target.id}"]`);
+                        if (!link) return;
+                        if (entry.isIntersecting) {
+                            navLinks.forEach(l => l.classList.remove('active'));
+                            link.classList.add('active');
+                        }
+                    });
+                }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+                navTargets.forEach(target => spy.observe(target));
+            }
+
             // --- Video Gallery Logic ---
             const modal = document.getElementById('video-modal');
             const iframe = document.getElementById('video-modal-iframe');
